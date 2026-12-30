@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="رواتب الحراس">
+  <title>رواتب الحراس 2026</title>
+  <style>
+    :root{--bg:#f3f5f4;--card:#fff;--fg:#14211d;--mute:#5d6b66;--line:#d8dfdc;--accent:#0f6b57;--on:#fff;--bad:#b3362c}
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#101514;--card:#1a211f;--fg:#e7eeeb;--mute:#97a6a0;--line:#2e3936;--accent:#4cc2a3;--on:#08201a;--bad:#ff8a7e;color-scheme:dark}
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,sans-serif;
+      padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+    }
+    main{
+      max-width:640px;margin:auto;
+      padding-block:16px 40px;
+      padding-left:max(16px,env(safe-area-inset-left,0px));
+      padding-right:max(16px,env(safe-area-inset-right,0px));
+      display:grid;gap:12px
+    }
+    h1{margin:0;font-size:22px} h2{margin:0;font-size:16px}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .tools{display:flex;gap:8px;flex-wrap:wrap}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;min-width:0}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px}
+    button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px;min-width:0}
+    button{cursor:pointer}
+    input{font-size:16px;width:100%}
+    input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+    button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+    .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-variant-numeric:tabular-nums}
+    .sum b{display:block;font-size:17px} .sum span,label,small{color:var(--mute);font-size:13px}
+    details{border-top:1px solid var(--line);padding-top:6px}
+    summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;padding:4px 0}
+    .ok{color:var(--accent)} .no{color:var(--bad)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:8px}
+    .chk{display:flex;gap:8px;align-items:center;grid-column:1/-1;color:var(--fg);font-size:15px}
+    #msg{border-color:var(--accent)}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>رواتب الحراس 2026</h1>
+    <div class="tools">
+      <button type="button" id="expBtn">تصدير JSON</button>
+      <button type="button" id="impBtn">استيراد JSON</button>
+      <input type="file" id="impFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+  <div id="msg" class="card" hidden></div>
+  <div id="tabs" class="tabs"></div>
+  <div id="view" style="display:grid;gap:12px"></div>
+</main>
+
+<script>
+const STORAGE_KEY = 'guards_payroll_2026_v1';
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+
+let guards = {}, cur = null, open = {}, armed = false;
+
+function showMsg(text) {
+  const m = $('msg');
+  m.hidden = false;
+  m.textContent = text;
+}
+
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    guards = raw ? JSON.parse(raw) : {};
+    if (!guards || typeof guards !== 'object') guards = {};
+  } catch {
+    guards = {};
+    showMsg('تعذر قراءة التخزين المحلي.');
+  }
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(guards));
+    $('msg').hidden = true;
+  } catch {
+    showMsg('ما انحفظ التعديل. تأكد من مساحة التخزين في المتصفح.');
+  }
+}
+
+function el(tag, props, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+
+function calc(g, m) {
+  const r = g.months?.[m]  {}, s = +g.salary  0;
+  const net = Math.max(0, s - (+r.deduction  0) - (s / 30) * (+r.
